@@ -25,8 +25,8 @@ flowchart LR
 The SageMaker pipeline is defined in [`ml-pipeline.ipynb`](ml-pipeline.ipynb) and named `realestate-pipeline`.
 
 1. **Preprocessing:** uploads `aqarmap_cleaned.csv` to S3, splits the records into training, validation, and test sets, and fits a reusable scikit-learn preprocessor on the training set only. Numeric fields are transformed with `log1p` and `RobustScaler`; location fields are one-hot encoded. Unknown location categories are ignored at inference time.
-2. **Training:** fits an XGBoost regressor (`XGBRegressor`, 800 estimators) on the processed training set and reports validation mean squared error (MSE) and $R^2$.
-3. **Evaluation:** scores the trained model on the held-out test set and writes MSE and $R^2$ to `evaluation.json`.
+2. **Training:** fits an XGBoost regressor (`XGBRegressor`, 800 estimators) on the processed training set and reports validation mean squared error (MSE) and R^2.
+3. **Evaluation:** scores the trained model on the held-out test set and writes MSE and R^2 to `evaluation.json`.
 4. **Registration:** registers the model and its evaluation metrics in the `realestate-model` SageMaker Model Registry group with **PendingManualApproval** status. The endpoint notebook looks for an approved package before deployment.
 
 The data split in `src/preprocess.py` is 70% training, 15% validation, and 15% test, using a fixed random seed. The preprocessor and model are packaged together so inference applies the same transformations used during training.
