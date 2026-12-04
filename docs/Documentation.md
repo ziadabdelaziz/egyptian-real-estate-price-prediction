@@ -204,6 +204,7 @@ The demo shows the dark teal and navy estimator interface with district and comp
 - The model uses only five features and does not account for many factors affecting property value, such as condition, floor, finishing, amenities, age, or payment terms.
 - One-hot encoding accepts unseen location strings but cannot learn meaningful effects for categories absent from training.
 - The curated app districts and CSV categories should be kept aligned; name spelling and inconsistent location normalization can reduce prediction quality.
+- Expand data collection to additional real-estate websites using a responsible crawler, normalize and merge the sources into a larger dataset, then retrain and evaluate an improved model on the broader coverage.
 - Add a data provenance and licensing review, automated data-quality checks, and periodic retraining before using this as a customer-facing valuation service.
 - Track production metrics and model drift, and compare predictions with trustworthy sale-price data when available.
 - Consider moving the API URL, endpoint name, and other deployment-specific values into environment/configuration settings instead of hard-coding them.
